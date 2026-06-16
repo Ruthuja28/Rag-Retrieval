@@ -6,7 +6,7 @@ from . import views
 
 urlpatterns = [
     path('docs/', views.list_documents, name='list_documents'),
-    path('docs/query/', views.query_documents, name='query_documents'),  # Move this before the document_id pattern
+    path('docs/query/', views.query_documents, name='query_documents'),  
     path('docs/upload/', views.upload_pdf, name='upload_pdf'),  # Upload endpoint
     path('docs/user/', views.list_user_documents, name='list_user_documents'),  # User documents endpoint
     path('docs/<str:document_id>/', views.get_document_details, name='get_document_details'),

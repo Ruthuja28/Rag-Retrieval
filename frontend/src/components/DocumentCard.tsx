@@ -31,37 +31,39 @@ export function DocumentCard({
   };
 
   return (
-    <Card className="hover-lift group">
-      <CardHeader>
+    <Card className="group hover-lift bg-card/80 backdrop-blur-sm border-border/50 shadow-md hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1">
+      <CardHeader className="pb-3">
         <div className="flex items-start justify-between">
-          <FileText className="h-8 w-8 text-primary mb-2" />
+          <div className="p-3 rounded-lg bg-primary/10 text-primary">
+            <FileText className="h-6 w-6" />
+          </div>
           <Button
             variant="ghost"
             size="icon"
             onClick={handleFavoriteToggle}
-            className="opacity-0 group-hover:opacity-100 transition-opacity"
+            className="opacity-0 group-hover:opacity-100 transition-all duration-300 rounded-full hover:bg-primary/10"
           >
             <Heart
-              className={`h-5 w-5 ${
-                isFavorite ? "fill-accent text-accent" : "text-muted-foreground"
+              className={`h-5 w-5 transition-colors duration-300 ${
+                isFavorite ? "fill-red-500 text-red-500" : "text-muted-foreground hover:text-red-500"
               }`}
             />
           </Button>
         </div>
-        <CardTitle className="line-clamp-1">{document.title}</CardTitle>
+        <CardTitle className="line-clamp-2 text-lg font-semibold mt-2">{document.title}</CardTitle>
       </CardHeader>
-      <CardContent>
-        <p className="text-sm text-muted-foreground line-clamp-3">
+      <CardContent className="pb-3">
+        <p className="text-sm text-muted-foreground line-clamp-3 leading-relaxed">
           {document.summary}
         </p>
       </CardContent>
-      <CardFooter className="flex gap-2">
+      <CardFooter>
         <Button 
           variant="default" 
-          className="flex-1"
+          className="w-full bg-gradient-to-r from-primary to-accent hover:from-primary/90 hover:to-accent/90 text-primary-foreground"
           onClick={() => navigate(`/document/${document.id}`)}
         >
-          Open
+          View Details
         </Button>
       </CardFooter>
     </Card>

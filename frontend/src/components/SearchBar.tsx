@@ -38,7 +38,7 @@ export function SearchBar({ onSearch, placeholder = "Search documents..." }: Sea
       if (query.trim()) {
         onSearchRef.current?.(query);
       } else {
-        onSearchRef.current?.(""); // Clear results when search is empty
+        onSearchRef.current?.(""); 
       }
     }, 500);
 
@@ -48,7 +48,7 @@ export function SearchBar({ onSearch, placeholder = "Search documents..." }: Sea
         clearTimeout(debounceRef.current);
       }
     };
-  }, [query]); // Removed onSearch dependency
+  }, [query]); 
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
